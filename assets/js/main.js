@@ -369,3 +369,46 @@ if (loadMoreBtn) {
   // Initialize on load
   filterPapers('all');
 }
+// --- Project modals (pop-up opened by clicking a project card) ---
+document.addEventListener('DOMContentLoaded', () => {
+  let lastFocused = null;
+
+  function openModal(modal) {
+    // Load the GIF only when the pop-up opens, and restart it from frame 1
+    modal.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; });
+    lastFocused = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    modal.querySelector('.project-modal-close')?.focus();
+  }
+
+  function closeModal(modal) {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    modal.querySelectorAll('img[data-src]').forEach(img => img.removeAttribute('src'));
+    lastFocused?.focus();
+  }
+
+  document.querySelectorAll('[data-modal-target]').forEach(card => {
+    const modal = document.getElementById(card.dataset.modalTarget);
+    if (!modal) return;
+    card.addEventListener('click', e => {
+      if (e.target.closest('a')) return; // let the card's own links work normally
+      openModal(modal);
+    });
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(modal); }
+    });
+  });
+
+  document.querySelectorAll('.project-modal').forEach(modal => {
+    modal.querySelectorAll('[data-modal-close]').forEach(el =>
+      el.addEventListener('click', () => closeModal(modal)));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = document.querySelector('.project-modal:not([hidden])');
+    if (open) closeModal(open);
+  });
+});
