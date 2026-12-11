@@ -546,7 +546,7 @@
             <a href="https://arxiv.org/pdf/2308.14494" class="pub-link" target="_blank">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
-            <button class="pub-link bibtex-toggle-btn" data-target="bib-5">
+            <button class="pub-link bibtex-toggle-btn" data-target="bib-6">
               <i class="fas fa-quote-right"></i> BibTeX
             </button>
           </div>
@@ -555,11 +555,11 @@
         <!-- BIBTEX DROPDOWN -->
         <div class="bibtex-box" id="bib-6">
           <pre>@article{kumar2023insights,
-            title={Insights to the Forensic Investigation of a Custom Built UAV},
-            author={Kumar, Tanay and Kothari, Mangal},
-            journal={arXiv preprint arXiv:2308.14494},
-            year={2023}
-          }</pre>
+  title={Insights to the forensic investigation of a custom built UAV},
+  author={Kumar, Tanay and Kothari, Mangal},
+  journal={arXiv preprint arXiv:2308.14494},
+  year={2023}
+}</pre>
           <button class="bibtex-copy-btn" onclick="copyBibtex('bib-6')">
             <i class="fas fa-copy"></i> Copy
           </button>
@@ -585,6 +585,33 @@
     </p>
 
     <div class="projects-grid">
+
+      <!-- PROJECT CARD 5 — Autonomous Rocket Recovery (opens modal) -->
+      <div class="project-card project-card--clickable"
+           role="button" tabindex="0"
+           aria-haspopup="dialog"
+           data-modal-target="rocket-modal">
+        <div class="project-card-top">
+          <div class="project-title-row">
+            <h3 class="project-title">Autonomous Rocket Recovery</h3>
+          </div>
+          <p class="project-meta">Course Project</p>
+          <p class="project-description">
+            Deep RL for catching a descending rocket booster with tower-mounted 
+            arms. A single residual PPO policy flies the booster and steers the 
+            catcher, raising the catch rate from 57.9% (classical controller) 
+            to 72.5%.
+          </p>
+        </div>
+        <div class="project-card-bottom">
+          <div class="project-tags">
+            <span class="project-tag-pill">Reinforcement Learning</span>
+            <span class="project-tag-pill">PPO</span>
+            <span class="project-tag-pill">MuJoCo</span>
+            <span class="project-tag-pill">Rocket Landing</span>
+          </div>
+        </div>
+      </div>
 
       <!-- PROJECT CARD 4— NN & Control Playground -->
       <div class="project-card">
@@ -879,6 +906,52 @@
   </footer>
 
   <!-- ========== SCRIPTS ========== -->
+
+<!-- ============================================
+     PROJECT MODAL — Autonomous Rocket Recovery
+     ============================================ -->
+<div class="project-modal" id="rocket-modal" role="dialog" aria-modal="true"
+     aria-labelledby="rocket-modal-title" hidden>
+  <div class="project-modal-backdrop" data-modal-close></div>
+  <div class="project-modal-dialog">
+    <button class="project-modal-close" type="button" aria-label="Close" data-modal-close>
+      <i class="fas fa-times"></i>
+    </button>
+    <p class="project-modal-meta">Course Project</p>
+    <h3 class="project-modal-title" id="rocket-modal-title">Autonomous Rocket Recovery</h3>
+    <div class="project-modal-media">
+      <img data-src="assets/img/2026-12-11-rocket-recovery-sim.gif"
+           alt="Simulation: a descending booster is caught by the tower arms (stage 3 policy, 2x speed)">
+    </div>
+    <p class="project-modal-caption">
+      Trained stage 3 policy catching the booster (2x speed). Left: chase camera. 
+      Right: catcher close-up and overhead view.
+    </p>
+    <p class="project-modal-description">
+      We study autonomous recovery of a reusable rocket booster by catching it 
+      with arms on a fixed tower. In a MuJoCo + Gymnasium environment, a single 
+      policy controls both a 45 t booster with a gimbaled, throttle-limited engine 
+      and a rate-limited catcher, and a catch requires seven conditions to hold at 
+      once. A residual PPO policy learns corrections on top of a hand-tuned 
+      cascaded controller. Holding each correction for 0.1 s (10 Hz decisions) 
+      proved key: at 50 Hz PPO degraded its starting policy, while at 10 Hz it 
+      improved steadily. The final policy catches the booster in 72.5% of 1000 
+      randomised episodes, versus 57.9% for the controller alone; PPO from scratch 
+      reaches 0%.
+    </p>
+    <div class="project-modal-links">
+      <a href="https://github.com/ktanay05/autonomous-booster-catch" target="_blank"
+         rel="noopener" class="btn-modal btn-modal--primary">
+        <i class="fab fa-github"></i> View Repository
+      </a>
+      <a href="https://youtu.be/D9tDWOWoL_4?si=qHSaKLOlOFDuv_pH" target="_blank"
+         rel="noopener" class="btn-modal btn-modal--outline">
+        <i class="fab fa-youtube"></i> Watch on YouTube
+      </a>
+    </div>
+  </div>
+</div>
+
   <script src="assets/js/main.js"></script>
 
 </body>
