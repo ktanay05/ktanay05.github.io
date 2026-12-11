@@ -200,44 +200,6 @@ function copyBibtex(id) {
 
 
 /* ============================================
-   5. DARK / LIGHT THEME TOGGLE
-   ============================================ */
-document.addEventListener('DOMContentLoaded', () => {
-
-  const themeButton = document.getElementById('theme-button');
-
-  // Only run if theme button exists
-  if (!themeButton) return;
-
-  const darkTheme = 'dark-theme';
-  const iconTheme = 'uil-sun';
-
-  // Restore previously saved theme from localStorage
-  const savedTheme = localStorage.getItem('selected-theme');
-  const savedIcon  = localStorage.getItem('selected-icon');
-
-  const getCurrentTheme = () =>
-    document.body.classList.contains(darkTheme) ? 'dark' : 'light';
-
-  const getCurrentIcon = () =>
-    themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun';
-
-  if (savedTheme) {
-    document.body.classList[savedTheme === 'dark' ? 'add' : 'remove'](darkTheme);
-    themeButton.classList[savedIcon  === 'uil-moon' ? 'add' : 'remove'](iconTheme);
-  }
-
-  themeButton.addEventListener('click', () => {
-    document.body.classList.toggle(darkTheme);
-    themeButton.classList.toggle(iconTheme);
-    localStorage.setItem('selected-theme', getCurrentTheme());
-    localStorage.setItem('selected-icon',  getCurrentIcon());
-  });
-
-});
-
-
-/* ============================================
    6. CONTACT FORM VALIDATION + EMAILJS
    ============================================ */
 
