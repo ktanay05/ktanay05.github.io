@@ -546,7 +546,7 @@
             <a href="https://arxiv.org/pdf/2308.14494" class="pub-link" target="_blank">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
-            <button class="pub-link bibtex-toggle-btn" data-target="bib-5">
+            <button class="pub-link bibtex-toggle-btn" data-target="bib-6">
               <i class="fas fa-quote-right"></i> BibTeX
             </button>
           </div>
@@ -555,11 +555,11 @@
         <!-- BIBTEX DROPDOWN -->
         <div class="bibtex-box" id="bib-6">
           <pre>@article{kumar2023insights,
-            title={Insights to the Forensic Investigation of a Custom Built UAV},
-            author={Kumar, Tanay and Kothari, Mangal},
-            journal={arXiv preprint arXiv:2308.14494},
-            year={2023}
-          }</pre>
+  title={Insights to the forensic investigation of a custom built UAV},
+  author={Kumar, Tanay and Kothari, Mangal},
+  journal={arXiv preprint arXiv:2308.14494},
+  year={2023}
+}</pre>
           <button class="bibtex-copy-btn" onclick="copyBibtex('bib-6')">
             <i class="fas fa-copy"></i> Copy
           </button>
@@ -597,10 +597,10 @@
           </div>
           <p class="project-meta">Course Project</p>
           <p class="project-description">
-            A MuJoCo + Gymnasium environment where one policy flies a descending 
-            rocket booster and steers a tower's catch arms. Residual PPO catches 
-            the booster in 72.5% of randomised episodes, beating the hand-tuned 
-            controller (57.9%).
+            Deep RL for catching a descending rocket booster with tower-mounted 
+            arms. A single residual PPO policy flies the booster and steers the 
+            catcher, raising the catch rate from 57.9% (classical controller) 
+            to 72.5%.
           </p>
         </div>
         <div class="project-card-bottom">
@@ -928,10 +928,16 @@
       Right: catcher close-up and overhead view.
     </p>
     <p class="project-modal-description">
-      One policy controls a 45 t booster with a gimbaled engine and a rate-limited 
-      catcher at the same time. Residual PPO on top of a cascaded controller, with 
-      learned corrections held at 10 Hz, reaches a 72.5% catch rate over 1000 
-      randomised episodes.
+      We study autonomous recovery of a reusable rocket booster by catching it 
+      with arms on a fixed tower. In a MuJoCo + Gymnasium environment, a single 
+      policy controls both a 45 t booster with a gimbaled, throttle-limited engine 
+      and a rate-limited catcher, and a catch requires seven conditions to hold at 
+      once. A residual PPO policy learns corrections on top of a hand-tuned 
+      cascaded controller. Holding each correction for 0.1 s (10 Hz decisions) 
+      proved key: at 50 Hz PPO degraded its starting policy, while at 10 Hz it 
+      improved steadily. The final policy catches the booster in 72.5% of 1000 
+      randomised episodes, versus 57.9% for the controller alone; PPO from scratch 
+      reaches 0%.
     </p>
     <div class="project-modal-links">
       <a href="https://github.com/ktanay05/autonomous-booster-catch" target="_blank"
