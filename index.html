@@ -659,30 +659,14 @@
         </div>
       </div>
 
-      <!-- PROJECT CARD 4— NN & Control Playground -->
-      <div class="project-card">
+      <!-- PROJECT CARD 4— NN & Control Playground (opens modal) -->
+      <div class="project-card project-card--clickable"
+           role="button" tabindex="0"
+           aria-haspopup="dialog"
+           data-modal-target="nn-modal">
         <div class="project-card-top">
           <div class="project-title-row">
             <h3 class="project-title">NN &amp; Control Playground</h3>
-            <div class="project-actions">
-              <a href="projects/nn-control-playground.html"
-                class="project-arrow-btn"
-                title="View Project Details">
-                <i class="fas fa-arrow-right"></i>
-              </a>
-              <a href="https://ktanay05.github.io/neural-playground/"
-                target="_blank"
-                class="project-arrow-btn"
-                title="Live Demo">
-                <i class="fas fa-external-link-alt"></i>
-              </a>
-              <a href="https://github.com/ktanay05/neural-playground"
-                target="_blank"
-                class="project-github-btn"
-                title="View on GitHub">
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
           </div>
           <p class="project-meta">Side Quest</p>
           <p class="project-description">
@@ -952,6 +936,50 @@
   </footer>
 
   <!-- ========== SCRIPTS ========== -->
+
+<!-- ============================================
+     PROJECT MODAL — NN & Control Playground
+     ============================================ -->
+<div class="project-modal" id="nn-modal" role="dialog" aria-modal="true"
+     aria-labelledby="nn-modal-title" hidden>
+  <div class="project-modal-backdrop" data-modal-close></div>
+  <div class="project-modal-dialog">
+    <button class="project-modal-close" type="button" aria-label="Close" data-modal-close>
+      <i class="fas fa-times"></i>
+    </button>
+    <p class="project-modal-meta">Side Quest</p>
+    <h3 class="project-modal-title" id="nn-modal-title">NN &amp; Control Playground</h3>
+    <div class="project-modal-media">
+      <img data-src="assets/img/2026-12-21-nn-control-playground-demo.gif"
+           alt="Demo: a network learns the Circle dataset, then the Control tab learns PID gains that remove overshoot">
+    </div>
+    <p class="project-modal-caption">
+      Recorded from the live app (sped up). First: a small network learns the Circle 
+      dataset. Then: the Control tab evolves PID gains and the step response goes from 
+      28.5% overshoot to 1.7%.
+    </p>
+    <p class="project-modal-description">
+      A browser-based playground built with TypeScript, D3 and TensorFlow.js. The 
+      first tab is a from-scratch take on the TensorFlow Playground: pick a 2D dataset, 
+      input features and architecture, and watch the decision boundary and loss curves 
+      update live. The second tab is a Control Playground for a spring-mass-damper 
+      system, where a neural network maps the plant parameters and your design intent 
+      (aggressiveness, robustness) to PID gains. Because the cost comes from a 
+      simulated step response, the network is trained with an Evolution Strategy 
+      instead of backpropagation.
+    </p>
+    <div class="project-modal-links">
+      <a href="https://github.com/ktanay05/neural-playground" target="_blank"
+         rel="noopener" class="btn-modal btn-modal--primary">
+        <i class="fab fa-github"></i> View Repository
+      </a>
+      <a href="https://ktanay05.github.io/neural-playground/" target="_blank"
+         rel="noopener" class="btn-modal btn-modal--outline">
+        <i class="fas fa-external-link-alt"></i> Try the Live Demo
+      </a>
+    </div>
+  </div>
+</div>
 
 <!-- ============================================
      PROJECT MODAL — Autonomous Rocket Recovery
