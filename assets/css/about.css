@@ -791,53 +791,75 @@
    automatically by buildMosaic() in JS.
    No manual sizing needed.
 ══════════════════════════════════════════ */
+/* Justified rows: every tile grows in proportion to its aspect
+   ratio (--ar, set inline), so each row shares one height, photos
+   are never cropped, and the HTML order is the reading order. */
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 160px;
+  --row-h: 230px;
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 40px;
 }
 
+/* Filler so the last row keeps a normal height instead of stretching */
+.gallery-grid::after {
+  content: '';
+  flex-grow: 999;
+}
+
 .gallery-item {
   position: relative;
+  flex-grow: var(--ar, 1.333);
+  flex-basis: calc(var(--ar, 1.333) * var(--row-h));
+  min-width: 0;
+  margin: 0;
   overflow: hidden;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
   cursor: pointer;
   background: var(--bg-gray);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover,
+.gallery-item:focus-visible {
+  box-shadow: 0 10px 28px rgba(80, 0, 0, 0.25);
+  outline: none;
+}
+
+.gallery-item:focus-visible {
+  box-shadow: 0 0 0 3px var(--primary);
 }
 
 .gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar, 1.333);
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
 .gallery-item:hover img {
-  transform: scale(1.07);
+  transform: scale(1.05);
 }
 
-/* Caption overlay — fades in on hover */
+/* Caption: maroon-tinted fade, slides up on hover */
 .gallery-overlay {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(15, 23, 42, 0.78) 0%,
-    transparent 55%
-  );
-  display: flex;
-  align-items: flex-end;
-  padding: 14px;
+  inset: auto 0 0 0;
+  padding: 36px 14px 12px;
+  background: linear-gradient(to top, rgba(40, 0, 0, 0.85) 0%, rgba(40, 0, 0, 0.45) 55%, transparent 100%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.gallery-item:hover .gallery-overlay {
+.gallery-item:hover .gallery-overlay,
+.gallery-item:focus-visible .gallery-overlay {
   opacity: 1;
+  transform: none;
 }
 
 .gallery-overlay span {
@@ -847,6 +869,24 @@
   line-height: 1.4;
 }
 
+/* Touch screens can't hover: always show captions */
+@media (hover: none) {
+  .gallery-overlay {
+    opacity: 1;
+    transform: none;
+    padding: 20px 8px 6px;
+  }
+
+  /* One line on small tiles; the full caption shows in the lightbox */
+  .gallery-overlay span {
+    display: block;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 
 /* ══════════════════════════════════════════
    12. LIGHTBOX
@@ -854,7 +894,10 @@
    item is clicked. Controlled by JS.
 ══════════════════════════════════════════ */
 .lightbox {
-  display: none;
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0.25s;
   position: fixed;
   inset: 0;
   z-index: 2000;
@@ -866,7 +909,8 @@
 
 /* JS adds .open to show the lightbox */
 .lightbox.open {
-  display: flex;
+  visibility: visible;
+  opacity: 1;
 }
 
 .lightbox-content {
@@ -1220,8 +1264,7 @@
 
   /* Gallery: 3 columns */
   .gallery-grid {
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 140px;
+    --row-h: 180px;
   }
 
   /* Hide side nav on tablet */
@@ -1292,8 +1335,8 @@
   }
 
   .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 130px;
+    --row-h: 105px;
+    gap: 6px;
   }
 
   .now-grid {
