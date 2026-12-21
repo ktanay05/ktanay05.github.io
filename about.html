@@ -620,109 +620,93 @@
           Snapshots from the lab, the field, and everywhere in between.
         </p>
 
-        <!-- Grid — col/row spans set automatically by buildMosaic() -->
+        <!-- Justified rows: newest first. Each tile keeps its photo's
+             real shape via --ar (width / height); rows share one height.
+             Images are 1600px web copies in assets/img/gallery/.
+             To add a photo, copy a block and set --ar to its ratio. -->
         <div class="gallery-grid" id="gallery-grid">
 
-          <div class="gallery-item">
-            <img src="assets/img/ACC26_1.jpg" alt="ACC 2026"/>
-            <div class="gallery-overlay">
-              <span>American Control 2026, New Orleans LA</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.778" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-contraband-live.jpg" alt="Contraband live on stage" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Contraband goes live. Drummer survived.</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/Capstone26.jpg" alt="Capstone26"/>
-            <div class="gallery-overlay">
-              <span>Lab display with capstone undergrads 2026</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.501" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-tasti-taiwan.jpg" alt="Texas A&amp;M and Taipei Tech group at TASTI 2026, Taiwan" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Texas A&amp;M × Taipei Tech at TASTI 2026, Taiwan. One banner, two universities, zero jet lag admitted.</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/SRW25.jpg" alt="SRW 2026"/>
-            <div class="gallery-overlay">
-              <span>Poster presentation @ Student Research Week 2026, Texas A&M University</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.315" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-acc26.jpg" alt="ACC 2026" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>American Control Conference 2026, New Orleans, LA</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/RubberBand.jpg" alt="RubberBand"/>
-            <div class="gallery-overlay">
-              <span>ft. RubberBand, yes you read it correct</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.333" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-capstone26.jpg" alt="Capstone 2026" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Lab display with capstone undergrads 2026</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/BBQ.jpg" alt="BBQ"/>
-            <div class="gallery-overlay">
-              <span>Smoke resistant</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 0.75" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-srw26.jpg" alt="SRW 2026" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Poster presentation @ Student Research Week 2026, Texas A&amp;M University</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/3MT25-Presenting.jpg" alt="3MT Competition"/>
-            <div class="gallery-overlay">
-              <span>Finalist at Texas A&M's 13th 3 Minute Thesis Competition</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.333" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-rubberband.jpg" alt="RubberBand" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>ft. RubberBand, yes you read it correct</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/3MT25-Friends.jpg" alt="3MT Competition"/>
-            <div class="gallery-overlay">
-              <span>Friend's Choice Award (3MT Finals)</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 0.75" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-bbq.jpg" alt="BBQ" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Smoke resistant</span></figcaption>
+          </figure>
 
+          <figure class="gallery-item" style="--ar: 1.5" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-3mt25-presenting.jpg" alt="3MT Competition" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Finalist at Texas A&amp;M's 13th 3 Minute Thesis Competition</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/ACC25.jpg" alt="ACC 2025"/>
-            <div class="gallery-overlay">
-              <span>Presenting our research at ACC 2025 in Denver, CO</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.5" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-3mt25-friends.jpg" alt="3MT Competition" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Friend's Choice Award (3MT Finals)</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/ACC25_ISR.jpg" alt="ACC 2025"/>
-            <div class="gallery-overlay">
-              <span>ISR Lab at ACC 2025 with fellow researchers</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.333" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-acc25.jpg" alt="ACC 2025" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Presenting our research at ACC 2025 in Denver, CO</span></figcaption>
+          </figure>
 
-          
-          <div class="gallery-item">
-            <img src="assets/img/SciTech25.jpg" alt="SciTech 2025"/>
-            <div class="gallery-overlay">
-              <span>Presenting our research at AIAA SciTech 2025</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.333" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-acc25-isr.jpg" alt="ACC 2025" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>ISR Lab at ACC 2025 with fellow researchers</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/SciTech25-IGCL.jpg" alt="SciTech25-IGCL5"/>
-            <div class="gallery-overlay">
-              <span>IGCL Reunion, Kenndy Space Center (FL) @ AIAA SciTech 2025</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.333" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-scitech25.jpg" alt="SciTech 2025" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Presenting our research at AIAA SciTech 2025</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/Qbit_Indoor.png" alt="IGCL, IIT Kanpur - Indoor Testing"/>
-            <div class="gallery-overlay">
-              <span>Indoor testing of QBiT UAV at IGCL, IIT Kanpur</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.333" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-scitech25-igcl.jpg" alt="SciTech 2025 IGCL reunion" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>IGCL Reunion, Kennedy Space Center (FL) @ AIAA SciTech 2025</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/QBIT_Outdoor.jpg" alt="IGCL, IIT Kanpur - Outdoor Testing"/>
-            <div class="gallery-overlay">
-              <span>Outdoor testing of QBiT UAV at Flight Lab, IIT Kanpur</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.778" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-qbit-indoor.jpg" alt="IGCL, IIT Kanpur - Indoor Testing" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Indoor testing of QBiT UAV at IGCL, IIT Kanpur</span></figcaption>
+          </figure>
 
-          <div class="gallery-item">
-            <img src="assets/img/Swarm.jpg" alt="IGCL, IIT Kanpur - UAV Swarm"/>
-            <div class="gallery-overlay">
-              <span>Testing of the UAV swarm developed at IGCL, IIT Kanpur</span>
-            </div>
-          </div>
+          <figure class="gallery-item" style="--ar: 1.333" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-qbit-outdoor.jpg" alt="IGCL, IIT Kanpur - Outdoor Testing" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Outdoor testing of QBiT UAV at Flight Lab, IIT Kanpur</span></figcaption>
+          </figure>
 
+          <figure class="gallery-item" style="--ar: 1.333" tabindex="0">
+            <img src="assets/img/gallery/2026-12-21-uav-swarm.jpg" alt="IGCL, IIT Kanpur - UAV Swarm" loading="lazy" decoding="async"/>
+            <figcaption class="gallery-overlay"><span>Testing of the UAV swarm developed at IGCL, IIT Kanpur</span></figcaption>
+          </figure>
+
+        </div>
 
         <!-- ── Lightbox overlay ──
              Opened when a gallery item is clicked.
@@ -925,30 +909,9 @@
     window.addEventListener('scroll', updateSideNav);
     updateSideNav(); // run once on load
 
-    // ── 3. Mosaic Gallery
-    //       Randomly assigns col/row spans to each
-    //       gallery item so no manual sizing needed ──
-    function buildMosaic() {
-      const items = document.querySelectorAll('.gallery-item');
-
-      // [colSpan, rowSpan] — small tiles most common, large tiles rare
-      const patterns = [
-        [1, 1], [1, 1], [1, 1],  // small  — frequent
-        [1, 2], [2, 1],           // medium — occasional
-        [2, 2],                   // large  — rare
-      ];
-
-      items.forEach((item, i) => {
-        // First item always gets a large 2×2 anchor tile
-        const pick = i === 0
-          ? [2, 2]
-          : patterns[Math.floor(Math.random() * patterns.length)];
-
-        item.style.gridColumn = `span ${pick[0]}`;
-        item.style.gridRow    = `span ${pick[1]}`;
-      });
-    }
-    buildMosaic();
+    // ── 3. Gallery
+    //       Layout is pure CSS (justified rows, see about.css).
+    //       Tiles fade in with the scroll fade-in in step 5. ──
 
     // ── 4. Lightbox
     //       Click a gallery tile → opens full-screen
@@ -978,6 +941,13 @@
         currentIndex = i;
         openLightbox(currentIndex);
       });
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          currentIndex = i;
+          openLightbox(currentIndex);
+        }
+      });
     });
 
     function openLightbox(index) {
@@ -995,7 +965,12 @@
 
     lbClose.addEventListener('click', closeLightbox);
 
-       lbNext.addEventListener('click', () => {
+    lbPrev.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      openLightbox(currentIndex);
+    });
+
+    lbNext.addEventListener('click', () => {
       currentIndex = (currentIndex + 1) % images.length;
       openLightbox(currentIndex);
     });
@@ -1071,4 +1046,4 @@
   </script>
 
 </body>
-</html>
+</html>
