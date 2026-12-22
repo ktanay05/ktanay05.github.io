@@ -36,7 +36,7 @@
   @keyframes fall{to{transform:translate(var(--dx),110vh)}}
   .body{padding:4px 22px 0;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   .body>*{animation:rise .8s ease-out both}
-  .body>:nth-child(2){animation-delay:.15s}.body>:nth-child(3){animation-delay:.3s}.body>:nth-child(4){animation-delay:.45s}.body>:nth-child(5){animation-delay:.6s}
+  .body>:nth-child(2){animation-delay:.15s}.body>:nth-child(3){animation-delay:.3s}.body>:nth-child(4){animation-delay:.45s}.body>:nth-child(5){animation-delay:.6s}.body>:nth-child(n+6){animation-delay:.75s}
   @keyframes rise{from{transform:translateY(14px);opacity:0}}
   .lead{font:500 25px/1.3 'Caveat',cursive;color:#35476a;margin:14px 0 20px}
   .when{background:#fff;border:1px solid #e6d3b8;border-radius:18px;padding:20px 12px}
@@ -47,10 +47,20 @@
   .btn{display:block;width:100%;min-height:52px;padding:15px;border-radius:14px;font:500 16px/1.3 'Jost',sans-serif;cursor:pointer;text-decoration:none;border:1.5px solid #3f6b57;transition:transform .15s;-webkit-tap-highlight-color:transparent}
   .btn:active{transform:scale(.97)}
   .primary{background:#3f6b57;color:#fff}
-  .ghost{background:transparent;color:#3f6b57}
   h2{margin:28px 0 4px;font:italic 500 30px 'Cormorant Garamond',serif;color:#27324a}
   .menu{font:500 21px/1.7 'Cormorant Garamond',serif;margin:0}
   footer{padding:24px 0 0;font:500 26px 'Caveat',cursive;color:#35476a}
+  .count{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
+  .count div{flex:1;max-width:82px;background:#27324a;color:#fbf6ec;border-radius:14px;padding:10px 0 8px}
+  .count b{display:block;font:500 30px/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums}
+  .count span{font:400 10px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+  .count.done{font:500 26px 'Caveat',cursive;color:#b35a33}
+  .bring{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .bring li{border:1px solid #dcbf9f;border-radius:999px;padding:8px 15px;font:400 15px 'Jost',sans-serif;background:#fff}
+  .surprise{margin:24px auto 0;display:inline-block;width:auto;padding:14px 26px;background:#b35a33;border-color:#b35a33;color:#fff}
+  .pop{position:fixed;left:0;top:0;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9}
+  .wish{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);width:min(86vw,360px);padding:18px;border-radius:18px;background:rgba(251,246,236,.97);box-shadow:0 8px 30px rgba(39,50,74,.3);font:500 28px/1.25 'Caveat',cursive;color:#27324a;z-index:10;pointer-events:none;visibility:hidden}
+  .wish.show{visibility:visible}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.snow{display:none}.smoke{opacity:.3}}
 </style>
 </head>
@@ -96,29 +106,76 @@
       <div class="time">1 PM onwards</div>
       <div class="venue">Z Pool</div>
     </div>
+    <div class="count" id="count" role="timer" aria-label="Time until the party">
+      <div><b id="cd">–</b><span>days</span></div>
+      <div><b id="ch">–</b><span>hours</span></div>
+      <div><b id="cm">–</b><span>mins</span></div>
+      <div><b id="cs">–</b><span>secs</span></div>
+    </div>
     <div class="btns">
       <a class="btn primary" id="gcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=New+Year+Poolside+BBQ&amp;dates=20270103T190000Z/20270103T230000Z&amp;location=Z+Pool&amp;details=From+1+PM%2C+till+we%27re+all+full.">Add to Google Calendar</a>
-      <button class="btn ghost" id="ics" type="button">Add to Apple / Outlook calendar</button>
     </div>
     <div>
       <h2>A little taste</h2>
-      <p class="menu">Malai Tikka &middot; Butter Fish &middot; Brownie<br><em>and more off the grill</em></p>
+      <p class="menu">Malai Tikka &middot; Butter Fish &middot; Herbed Fish<br>Fudge Brownie<br><em>and more off the grill</em></p>
     </div>
+    <div>
+      <h2>What to bring</h2>
+      <ul class="bring">
+        <li>An empty stomach</li><li>Your playlist</li><li>Good vibes</li><li>Swimwear &amp; towel, if you dare</li><li>A warm layer</li>
+      </ul>
+    </div>
+    <div><button class="btn surprise" id="surprise" type="button">Tap for a surprise</button></div>
     <footer>Cook &ndash; Tanay</footer>
   </div>
 </main>
+<div class="wish" id="wish" role="status">Happy Holidays<br>&amp; Happy New Year!<br>Here's to full plates and great company.</div>
 <script>
-document.getElementById('ics').addEventListener('click',function(){
-  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//bbqInvite//EN','BEGIN:VEVENT',
-    'UID:new-year-bbq-20270103@bbqInvite','DTSTAMP:20261221T000000Z',
-    'DTSTART:20270103T190000Z','DTEND:20270103T230000Z',
-    'SUMMARY:New Year Poolside BBQ','LOCATION:Z Pool',
-    'DESCRIPTION:From 1 PM\\, till we are all full.','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
-  a.download='new-year-bbq.ics';
-  document.body.appendChild(a);a.click();a.remove();
-});
+(function(){
+  var start=Date.UTC(2027,0,3,19,0,0), end=Date.UTC(2027,0,3,23,0,0);
+  var box=document.getElementById('count'), timer;
+  function tick(){
+    var now=Date.now(), left=start-now;
+    if(left<=0){
+      box.className='count done';
+      box.textContent= now<end ? 'The grill is on. Come hungry!' : 'Thanks for celebrating with us!';
+      clearInterval(timer); return;
+    }
+    var t=Math.floor(left/1000);
+    document.getElementById('cd').textContent=Math.floor(t/86400);
+    document.getElementById('ch').textContent=Math.floor(t/3600)%24;
+    document.getElementById('cm').textContent=Math.floor(t/60)%60;
+    document.getElementById('cs').textContent=t%60;
+  }
+  timer=setInterval(tick,1000); tick();
+
+  var wish=document.getElementById('wish'), hide;
+  var colors=['#d9774a','#c9a24b','#d4708f','#5d8a74','#7e97bd'];
+  function burst(x,y){
+    for(var i=0;i<36;i++){
+      var d=document.createElement('i'); d.className='pop';
+      d.style.background=colors[i%colors.length];
+      document.body.appendChild(d);
+      if(!d.animate){d.remove();continue;}
+      var a=i/36*Math.PI*2, r=60+Math.random()*90;
+      var ex=x+Math.cos(a)*r, ey=y+Math.sin(a)*r;
+      d.animate([{transform:'translate('+x+'px,'+y+'px) scale(1)',opacity:1},
+                 {transform:'translate('+ex+'px,'+ey+'px) scale(1)',opacity:1,offset:.6},
+                 {transform:'translate('+ex+'px,'+(ey+50)+'px) scale(.2)',opacity:0}],
+                {duration:1300,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=function(){this.effect.target.remove();};
+    }
+  }
+  function party(){
+    wish.classList.add('show');
+    clearTimeout(hide); hide=setTimeout(function(){wish.classList.remove('show');},3200);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    [0,300,600,900].forEach(function(delay){
+      setTimeout(function(){burst(innerWidth*(.2+Math.random()*.6), innerHeight*(.15+Math.random()*.55));},delay);
+    });
+  }
+  document.getElementById('surprise').addEventListener('click',party);
+  document.querySelector('.title').addEventListener('click',party);
+})();
 </script>
 </body>
 </html>
