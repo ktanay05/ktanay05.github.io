@@ -21,8 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar    = document.querySelector('.navbar');
   const navToggle = document.getElementById('nav-toggle');
   const navMenu   = document.getElementById('nav-menu');
-  const navClose  = document.getElementById('nav-close');
-  const navLinks  = document.querySelectorAll('.nav-link');
 
   // Add 'scrolled' class to navbar on scroll (triggers shadow + border)
   window.addEventListener('scroll', () => {
@@ -33,26 +31,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Open mobile menu
-  if (navToggle) {
-    navToggle.addEventListener('click', () => {
-      navMenu.classList.add('open');
+  // Mobile menu: the hamburger opens and closes the dropdown.
+  // Tapping a link, tapping outside the navbar, or Escape closes it.
+  if (navToggle && navMenu) {
+    const setMenu = open => {
+      navMenu.classList.toggle('open', open);
+      navToggle.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open);
+    };
+    navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+    document.addEventListener('click', e => {
+      if (!navbar.contains(e.target) || e.target.closest('.nav-link')) setMenu(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setMenu(false);
     });
   }
-
-  // Close mobile menu
-  if (navClose) {
-    navClose.addEventListener('click', () => {
-      navMenu.classList.remove('open');
-    });
-  }
-
-  // Close mobile menu when a nav link is clicked
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      if (navMenu) navMenu.classList.remove('open');
-    });
-  });
 
 });
 
