@@ -740,7 +740,7 @@
 ══════════════════════════════════════════ */
 .hobbies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
   margin-top: 40px;
 }
@@ -1066,7 +1066,7 @@
 ══════════════════════════════════════════ */
 .radar-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
   margin-top: 40px;
 }
@@ -1217,6 +1217,12 @@
 /* ══════════════════════════════════════════
    18. RESPONSIVE — TABLET (max 900px)
 ══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hobbies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 900px) {
 
   /* Hero: stack photo above text */
@@ -1332,6 +1338,25 @@
 
   .hobbies-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .hobby-card {
+    padding: 20px;
+  }
+
+  /* Reclaim width: smaller indents on nested lists */
+  .awards-list {
+    padding-left: 22px;
+  }
+
+  .award-row::before {
+    left: -29px;
+  }
+
+  .service-tile-row,
+  .service-leadership-list {
+    padding-left: 0;
   }
 
   .gallery-grid {

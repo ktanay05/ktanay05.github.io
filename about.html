@@ -39,7 +39,7 @@
         <a href="index.html#projects"     class="nav-link">Projects</a>
         <a href="index.html#contact"      class="nav-link">Contact</a>
       </div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -114,7 +114,7 @@
 
           <!-- Profile photo with gradient ring -->
           <div class="about-photo-ring">
-            <img src="assets/img/Tanay.png" alt="Tanay Kumar"/>
+            <img src="assets/img/2026-12-22-tanay-web.jpg" alt="Tanay Kumar"/>
           </div>
 
           <!-- Name, role, chips, action buttons -->
@@ -886,6 +886,23 @@
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ── 1b. Mobile menu: open/close the hamburger dropdown ──
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu   = document.getElementById('nav-menu');
+
+    function setMenu(open) {
+      navMenu.classList.toggle('open', open);
+      navToggle.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open);
+    }
+    navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+    document.addEventListener('click', e => {
+      if (!navbar.contains(e.target) || e.target.closest('.nav-link')) setMenu(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setMenu(false);
     });
 
     // ── 2. Side nav: highlight dot for active section ──
