@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Signal lost (404) | Tanay Kumar</title>
+  <meta name="robots" content="noindex"/>
+
+  <!-- GitHub Pages serves this file at any missing address, so every path starts with / -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="/assets/TK_Icon/TK.svg"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/TK_Icon/TK-32x32.png"/>
+  <link rel="stylesheet" href="/assets/css/style.css"/>
+</head>
+
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">TK</a>
+    </div>
+  </nav>
+
+  <main class="lost">
+    <div class="container lost-grid">
+      <div>
+        <h1 class="lost-title">GNSS signal lost</h1>
+        <p class="lost-text">
+          This page is outside the flight envelope. It may have moved, or it may
+          never have existed. The filter is still converging on which.
+        </p>
+        <dl class="lost-readout">
+          <div><dt>Requested waypoint</dt><dd id="lost-path">Unknown</dd></div>
+          <div><dt>Satellites in view</dt><dd>0</dd></div>
+          <div><dt>Error code</dt><dd>404</dd></div>
+        </dl>
+        <div class="lost-links">
+          <a href="/" class="btn btn-primary">Return to home</a>
+          <a href="/about.html" class="btn btn-outline">Divert to About</a>
+        </div>
+      </div>
+
+      <!-- Receiver sky plot with every satellite greyed out -->
+      <svg class="lost-sky" viewBox="0 0 360 360" role="img" aria-label="An empty receiver sky plot: no satellites are being tracked">
+        <g fill="none" stroke="#e2e8f0" stroke-width="1.5">
+          <circle cx="180" cy="180" r="150" fill="#f8fafc"/>
+          <circle cx="180" cy="180" r="100"/>
+          <circle cx="180" cy="180" r="50"/>
+          <path d="M180 30v300M30 180h300"/>
+        </g>
+        <g font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">
+          <text x="180" y="21">N</text><text x="180" y="350">S</text>
+          <text x="345" y="185">E</text><text x="15" y="185">W</text>
+        </g>
+        <g fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4">
+          <circle cx="112" cy="98" r="11"/><circle cx="246" cy="86" r="11"/>
+          <circle cx="282" cy="214" r="11"/><circle cx="98" cy="232" r="11"/>
+          <circle cx="206" cy="282" r="11"/>
+        </g>
+        <!-- The visitor -->
+        <circle cx="180" cy="180" r="20" fill="#500000" opacity=".12"/>
+        <circle cx="180" cy="180" r="8" fill="#500000"/>
+      </svg>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Tanay K.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('lost-path').textContent = location.pathname;
+  </script>
+</body>
+</html>

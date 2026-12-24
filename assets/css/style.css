@@ -693,7 +693,6 @@ ul { list-style: none; }
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   transition: var(--transition);
   overflow: hidden;
 }
@@ -704,8 +703,18 @@ ul { list-style: none; }
   transform: translateY(-4px);
 }
 
+/* Picture across the top of each card */
+.project-thumb {
+  aspect-ratio: 16 / 9;
+  background: var(--primary-light);
+  border-bottom: 1px solid var(--border);
+}
+.project-thumb img,
+.project-thumb svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 /* Top section: title row + description */
 .project-card-top {
+  flex: 1;
   padding: 24px 24px 16px;
 }
 
@@ -963,6 +972,114 @@ body.modal-open { overflow: hidden; }
 }
 
 /* ============================================
+   POKEABLE QUADROTOR (home page hero)
+   ============================================ */
+.quad {
+  position: absolute;
+  top: -66px;
+  left: calc(50% - 48px);
+  z-index: 5;
+  width: 96px;
+  height: 44px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.quad.is-held { cursor: grabbing; }
+.quad:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.quad svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.quad-blade { fill: var(--primary); opacity: .3; }
+.quad-frame { fill: none; stroke: var(--text-dark); stroke-width: 3.5; stroke-linecap: round; }
+.quad-legs  { fill: none; stroke: var(--text-mid); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.quad-body  { fill: var(--primary); }
+.quad-lens  { fill: var(--text-dark); stroke: #fff; stroke-width: 1.5; }
+.quad-glint { fill: #fff; }
+.quad-note {
+  position: absolute;
+  top: -66px;
+  left: calc(50% + 64px);
+  width: 124px;
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--text-mid);
+  text-align: left;
+}
+
+/* ============================================
+   CURRENTLY STRIP
+   ============================================ */
+.currently { padding: 12px 0 28px; }
+.currently-inner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 40px;
+  align-items: start;
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+.currently-title { font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
+.currently-title span {
+  display: block;
+  font-size: .8rem;
+  font-weight: 400;
+  color: var(--text-mid);
+}
+.currently-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 32px;
+}
+.currently-item dt { font-size: .9rem; font-weight: 600; }
+.currently-item dt i { color: var(--primary); width: 1.3em; }
+.currently-item dd { font-size: .9rem; line-height: 1.6; color: var(--text-mid); }
+
+/* ============================================
+   PUBLICATIONS: PLAIN ENGLISH TOGGLE
+   ============================================ */
+.plain-toggle-btn.active { background: var(--primary); color: #fff; }
+.plain-box {
+  display: none;
+  margin-top: 10px;
+  background: var(--primary-light);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.plain-box.open { display: block; }
+.plain-box p { max-width: 70ch; font-size: .95rem; line-height: 1.65; }
+
+/* ============================================
+   404 PAGE
+   ============================================ */
+.lost {
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+  padding: 100px 0 40px;
+}
+.lost-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 60px;
+  align-items: center;
+}
+.lost-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+.lost-text { color: var(--text-mid); max-width: 48ch; margin-bottom: 22px; }
+.lost-readout { margin-bottom: 28px; font-size: .92rem; }
+.lost-readout div { display: flex; gap: 12px; padding: 3px 0; }
+.lost-readout dt { flex: 0 0 150px; color: var(--text-mid); }
+.lost-readout dd { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.lost-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.lost-sky { width: 100%; height: auto; display: block; }
+
+/* ============================================
    RESPONSIVE
    Desktop  > 1024px : full layout above
    Tablet  <= 1024px : two-column card grids
@@ -1052,6 +1169,13 @@ body.modal-open { overflow: hidden; }
   .social-icons { justify-content: center; }
   .hero-links .hero-bio { margin-left: 0; margin-right: 0; }   /* keep text beside its button */
   .badge-1 { top: 0; }
+  .hero-photo { margin-top: 72px; }   /* room for the quadrotor */
+
+  .currently-inner { grid-template-columns: 1fr; }
+  .currently-title span { display: inline; margin-left: 6px; }
+
+  .lost-grid { grid-template-columns: 1fr; gap: 32px; }
+  .lost-sky { max-width: 280px; }
 }
 
 /* ---- Phone ---- */
@@ -1074,6 +1198,9 @@ body.modal-open { overflow: hidden; }
     padding: 6px 10px;
     font-size: 0.7rem;
   }
+  .quad, .quad-note { top: -78px; }
+  .quad-note { left: calc(50% + 56px); width: 112px; font-size: .75rem; }
+  .currently-list { grid-template-columns: 1fr; }
   .badge-1 { top: -14px;   left: 0; }
   .badge-2 { bottom: 16px; right: 0; }
   .badge-3 { top: 14px;    right: 0; }
@@ -1097,6 +1224,7 @@ body.modal-open { overflow: hidden; }
   .filter-btn { padding: 8px 14px; }
   .pub-card { padding: 16px; }
   .pub-title-inline { flex: 1 0 100%; }
+  .pub-links { flex-shrink: 1; }        /* let the three buttons wrap on narrow phones */
   .pub-link,
   .bibtex-copy-btn {
     padding: 8px 14px;

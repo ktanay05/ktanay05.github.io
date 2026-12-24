@@ -221,6 +221,21 @@
         <div class="photo-wrapper">
           <img src="assets/img/2026-12-22-tanay-web.jpg" alt="Tanay Kumar, PhD student in Aerospace Engineering at Texas A&amp;M University"/>
         </div>
+        <!-- Pokeable quadrotor (behaviour: section 7 in main.js) -->
+        <button class="quad" id="quad" type="button" aria-label="Poke the quadrotor" aria-describedby="quad-note">
+          <svg viewBox="0 0 96 44" aria-hidden="true" focusable="false">
+            <g class="quad-blades">
+              <ellipse class="quad-blade" cx="17" cy="9" rx="16" ry="2.4"/>
+              <ellipse class="quad-blade" cx="79" cy="9" rx="16" ry="2.4"/>
+            </g>
+            <path class="quad-frame" d="M17 10v10M79 10v10M17 20h62"/>
+            <path class="quad-legs" d="M38 29l-6 11h-5M58 29l6 11h5"/>
+            <rect class="quad-body" x="33" y="13" width="30" height="17" rx="6"/>
+            <circle class="quad-lens" cx="48" cy="21.5" r="4.6"/>
+            <circle class="quad-glint" cx="49.6" cy="19.9" r="1.4"/>
+          </svg>
+        </button>
+        <p class="quad-note" id="quad-note" aria-live="polite">Go on, disturb it.<br/>It's robust.</p>
         <!-- Floating badges -->
         <div class="badge badge-1">
           <i class="fas fa-brain"></i> Resilient Autonomy
@@ -240,12 +255,34 @@
   </section>
 
 
+  <!-- ========== CURRENTLY ==========
+       Refresh these three lines and the date every month or so -->
+  <section class="currently" aria-labelledby="currently-title">
+    <div class="container currently-inner">
+      <h2 class="currently-title" id="currently-title">Currently <span>Dec 2026</span></h2>
+      <dl class="currently-list">
+        <div class="currently-item">
+          <dt><i class="fas fa-flask" aria-hidden="true"></i> Researching</dt>
+          <dd>How to teach robots to plan further ahead than I do.</dd>
+        </div>
+        <div class="currently-item">
+          <dt><i class="fas fa-utensils" aria-hidden="true"></i> Cooking</dt>
+          <dd>Malai tikka. The grill is a very noisy plant.</dd>
+        </div>
+        <div class="currently-item">
+          <dt><i class="fas fa-drum" aria-hidden="true"></i> Drumming</dt>
+          <dd>Keeping time for Contraband, within bounded error.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
   <!-- ========== RESEARCH INTERESTS ========== -->
   <section class="section section-alt" id="research">
     <div class="container">
       <h2 class="section-title">Research <span class="section-tag">What I Work On</span></h2>
       <p class="section-intro section-intro--wide">
-        My research focuses on <strong>certifiable autonomy for intelligent aerospace systems</strong>. My work till date has been centered on <em> robust control </em> which acts as a basis for uncertanity aware planning and control 
+        My research focuses on <strong>certifiable autonomy for intelligent aerospace systems</strong>. My work till date has been centered on <em> robust control </em> which acts as a basis for uncertainty-aware planning and control 
         with high confidence. I validate algorithms on aerospace testbeds, bridging the gap between theoretical guarantees and real hardware deployments across multiple technology readiness levels.<br>
         
         More recently, I have been exploring the <strong>learning-to-plan paradigm</strong>, combining transformer-based sequence models, reinforcement learning, and Gaussian Process Finite State Machines (GP-FSM) to enable 
@@ -332,10 +369,18 @@
             <a href="https://arxiv.org/abs/2612.06528" class="pub-link" target="_blank">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
+            <button class="pub-link plain-toggle-btn" type="button" data-target="plain-7" aria-expanded="false" aria-controls="plain-7">
+              <i class="fas fa-comment-dots"></i> Plain English
+            </button>
             <button class="pub-link bibtex-toggle-btn" data-target="bib-7">
               <i class="fas fa-quote-right"></i> BibTeX
             </button>
           </div>
+        </div>
+
+        <!-- PLAIN ENGLISH DROPDOWN -->
+        <div class="plain-box" id="plain-7">
+          <p>We taught a simulated launch tower and a falling rocket booster to meet in the middle. The catch works 72.5% of the time, up from 57.9% without the learning.</p>
         </div>
 
         <!-- BIBTEX DROPDOWN -->
@@ -370,6 +415,9 @@
             <a href="https://arxiv.org/pdf/2510.00208" class="pub-link" target="_blank">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
+            <button class="pub-link plain-toggle-btn" type="button" data-target="plain-1" aria-expanded="false" aria-controls="plain-1">
+              <i class="fas fa-comment-dots"></i> Plain English
+            </button>
             <button class="pub-link bibtex-toggle-btn" data-target="bib-1">
               <i class="fas fa-quote-right"></i> BibTeX
             </button>
@@ -382,6 +430,11 @@
             <strong>Kumar, T.</strong>, and Bhattacharya, R.
           </span>
         </div>-->
+
+        <!-- PLAIN ENGLISH DROPDOWN -->
+        <div class="plain-box" id="plain-1">
+          <p>A drone controller that expects its own math to be a bit wrong. In simulated gusts of up to 15 m/s, its worst tilt error was about 7 degrees, versus about 31 for a standard PID controller.</p>
+        </div>
 
         <!-- BIBTEX DROPDOWN -->
         <div class="bibtex-box" id="bib-1">
@@ -415,6 +468,9 @@
             <a href="https://arxiv.org/pdf/2509.06317" class="pub-link" target="_blank">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
+            <button class="pub-link plain-toggle-btn" type="button" data-target="plain-2" aria-expanded="false" aria-controls="plain-2">
+              <i class="fas fa-comment-dots"></i> Plain English
+            </button>
             <button class="pub-link bibtex-toggle-btn" data-target="bib-2">
               <i class="fas fa-quote-right"></i> BibTeX
             </button>
@@ -427,6 +483,11 @@
             <strong>Kumar, T.</strong>, and Bhattacharya, R.
           </span>
         </div>-->
+
+        <!-- PLAIN ENGLISH DROPDOWN -->
+        <div class="plain-box" id="plain-2">
+          <p>There is no GPS near the Moon, so spacecraft there need another way to work out where they are. This method keeps the error bounded in simulation, even with imperfect sensors.</p>
+        </div>
 
         <!-- BIBTEX DROPDOWN -->
         <div class="bibtex-box" id="bib-2">
@@ -462,6 +523,9 @@
             <a href="https://arxiv.org/pdf/2410.01118" class="pub-link" target="_blank">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
+            <button class="pub-link plain-toggle-btn" type="button" data-target="plain-3" aria-expanded="false" aria-controls="plain-3">
+              <i class="fas fa-comment-dots"></i> Plain English
+            </button>
             <button class="pub-link bibtex-toggle-btn" data-target="bib-3">
               <i class="fas fa-quote-right"></i> BibTeX
             </button>
@@ -474,6 +538,11 @@
             <strong>Kumar, T.</strong>, and Bhattacharya, R.
           </span>
         </div>-->
+
+        <!-- PLAIN ENGLISH DROPDOWN -->
+        <div class="plain-box" id="plain-3">
+          <p>Do you really need every motor and thruster working that hard? This is a way to find out which ones can do less, or nothing at all, while the system still behaves.</p>
+        </div>
 
         <!-- BIBTEX DROPDOWN -->
         <div class="bibtex-box" id="bib-3">
@@ -507,6 +576,9 @@
             <a href="https://www.researchgate.net/profile/Jitu-Sanwale-2/publication/387822797_SDR-Based_NavIC_and_GPS_Receiver/links/690b4914a404d65709a29c39/SDR-Based-NavIC-and-GPS-Receiver.pdf" class="pub-link" target="_blank">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
+            <button class="pub-link plain-toggle-btn" type="button" data-target="plain-4" aria-expanded="false" aria-controls="plain-4">
+              <i class="fas fa-comment-dots"></i> Plain English
+            </button>
             <button class="pub-link bibtex-toggle-btn" data-target="bib-4">
               <i class="fas fa-quote-right"></i> BibTeX
             </button>
@@ -519,6 +591,11 @@
             <strong>Kumar, T.</strong>, and Bhattacharya, R.
           </span>
         </div>-->
+
+        <!-- PLAIN ENGLISH DROPDOWN -->
+        <div class="plain-box" id="plain-4">
+          <p>A satellite navigation receiver for GPS and NavIC, India's own version. Much of it lives in software, so new signals can mean an update instead of new hardware.</p>
+        </div>
 
         <!-- BIBTEX DROPDOWN -->
         <div class="bibtex-box" id="bib-4">
@@ -553,10 +630,18 @@
             <a href="https://arc.aiaa.org/doi/abs/10.2514/6.2024-0318" class="pub-link" target="_blank">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
+            <button class="pub-link plain-toggle-btn" type="button" data-target="plain-5" aria-expanded="false" aria-controls="plain-5">
+              <i class="fas fa-comment-dots"></i> Plain English
+            </button>
             <button class="pub-link bibtex-toggle-btn" data-target="bib-5">
               <i class="fas fa-quote-right"></i> BibTeX
             </button>
           </div>
+        </div>
+
+        <!-- PLAIN ENGLISH DROPDOWN -->
+        <div class="plain-box" id="plain-5">
+          <p>This drone takes off like a helicopter and cruises like a plane. The awkward part is the bit in between, so we designed a controller to keep it steady in simulation, wind included.</p>
         </div>
 
         <!-- BIBTEX DROPDOWN -->
@@ -592,10 +677,18 @@
             <a href="https://arxiv.org/pdf/2308.14494" class="pub-link" target="_blank">
               <i class="fas fa-file-pdf"></i> PDF
             </a>
+            <button class="pub-link plain-toggle-btn" type="button" data-target="plain-6" aria-expanded="false" aria-controls="plain-6">
+              <i class="fas fa-comment-dots"></i> Plain English
+            </button>
             <button class="pub-link bibtex-toggle-btn" data-target="bib-6">
               <i class="fas fa-quote-right"></i> BibTeX
             </button>
           </div>
+        </div>
+
+        <!-- PLAIN ENGLISH DROPDOWN -->
+        <div class="plain-box" id="plain-6">
+          <p>Detective work for drones. Given a captured homemade drone, its battery, flight logs and camera card can tell you where it flew and what it was doing.</p>
         </div>
 
         <!-- BIBTEX DROPDOWN -->
@@ -637,6 +730,9 @@
            role="button" tabindex="0"
            aria-haspopup="dialog"
            data-modal-target="rocket-modal">
+        <div class="project-thumb">
+          <img src="assets/img/projects/2026-12-24-rocket.jpg" alt="Simulated rocket booster descending beside the catch tower" width="720" height="405" loading="lazy"/>
+        </div>
         <div class="project-card-top">
           <div class="project-title-row">
             <h3 class="project-title">Autonomous Rocket Recovery</h3>
@@ -664,6 +760,9 @@
            role="button" tabindex="0"
            aria-haspopup="dialog"
            data-modal-target="nn-modal">
+        <div class="project-thumb">
+          <img src="assets/img/projects/2026-12-24-playground.jpg" alt="Neural network diagram beside a step response plot in the playground app" width="720" height="405" loading="lazy"/>
+        </div>
         <div class="project-card-top">
           <div class="project-title-row">
             <h3 class="project-title">NN &amp; Control Playground</h3>
@@ -689,6 +788,18 @@
 
       <!-- PROJECT CARD 3 -->
       <div class="project-card">
+        <!-- Drawing, not a photo: swap in a picture of the vehicle when there is one -->
+        <div class="project-thumb">
+          <svg viewBox="0 0 320 180" role="img" aria-label="Sketch of a quadrotor carrying a swinging payload on a cable">
+            <rect width="320" height="180" fill="#f6eded"/>
+            <path d="M94 138a92 92 0 0 0 132 0" fill="none" stroke="#500000" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 6"/>
+            <path d="M160 62L196 140" stroke="#475569" stroke-width="2.5"/>
+            <rect x="184" y="136" width="30" height="24" rx="4" fill="#500000" transform="rotate(-24 199 148)"/>
+            <g fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"><path d="M98 34v16M222 34v16M98 50h124"/></g>
+            <g fill="#500000" opacity=".3"><ellipse cx="98" cy="32" rx="34" ry="4"/><ellipse cx="222" cy="32" rx="34" ry="4"/></g>
+            <rect x="136" y="38" width="48" height="26" rx="9" fill="#500000"/>
+          </svg>
+        </div>
         <div class="project-card-top">
           <div class="project-title-row">
             <h3 class="project-title">Variable Pitch Quadrotor with Slung Payload</h3>
@@ -719,6 +830,9 @@
 
       <!-- PROJECT CARD 2 -->
       <div class="project-card">
+        <div class="project-thumb">
+          <img src="assets/img/projects/2026-12-24-gnss.jpg" alt="FPGA receiver board on a lab bench" width="720" height="405" loading="lazy"/>
+        </div>
         <div class="project-card-top">
           <div class="project-title-row">
             <h3 class="project-title">FPGA-Based GNSS Receiver</h3>
@@ -755,6 +869,9 @@
 
       <!-- PROJECT CARD 1 -->
       <div class="project-card">
+        <div class="project-thumb">
+          <img src="assets/img/projects/2026-12-24-tailsitter.jpg" alt="Red biplane quadrotor tailsitter on the lab floor" width="720" height="405" loading="lazy"/>
+        </div>
         <div class="project-card-top">
           <div class="project-title-row">
             <h3 class="project-title">&#x210B;<sub>&infin;</sub> Control of Biplane Quadrotor Tailsitter</h3>
@@ -814,7 +931,7 @@
           <span class="news-date">Nov 2026</span>
           <p class="news-text">
             🛫 Selected for a 10-day academic exchange program in Taiwan through the TAMUS–UAAT Collaborative Research Program, hosted by Taipei Tech. 
-            Will attend the TASTI Conference and visit TASA and National Central University (NCU).
+            The trip included the TASTI Conference and visits to TASA and National Central University (NCU).
           </p>
         </div>
         
