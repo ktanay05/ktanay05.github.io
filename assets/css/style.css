@@ -1009,34 +1009,6 @@ body.modal-open { overflow: hidden; }
 }
 
 /* ============================================
-   CURRENTLY STRIP
-   ============================================ */
-.currently { padding: 12px 0 28px; }
-.currently-inner {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 12px 40px;
-  align-items: start;
-  border-top: 1px solid var(--border);
-  padding-top: 22px;
-}
-.currently-title { font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
-.currently-title span {
-  display: block;
-  font-size: .8rem;
-  font-weight: 400;
-  color: var(--text-mid);
-}
-.currently-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px 32px;
-}
-.currently-item dt { font-size: .9rem; font-weight: 600; }
-.currently-item dt i { color: var(--primary); width: 1.3em; }
-.currently-item dd { font-size: .9rem; line-height: 1.6; color: var(--text-mid); }
-
-/* ============================================
    PUBLICATIONS: PLAIN ENGLISH TOGGLE
    ============================================ */
 .plain-toggle-btn.active { background: var(--primary); color: #fff; }
@@ -1171,9 +1143,6 @@ body.modal-open { overflow: hidden; }
   .badge-1 { top: 0; }
   .hero-photo { margin-top: 72px; }   /* room for the quadrotor */
 
-  .currently-inner { grid-template-columns: 1fr; }
-  .currently-title span { display: inline; margin-left: 6px; }
-
   .lost-grid { grid-template-columns: 1fr; gap: 32px; }
   .lost-sky { max-width: 280px; }
 }
@@ -1200,7 +1169,6 @@ body.modal-open { overflow: hidden; }
   }
   .quad, .quad-note { top: -78px; }
   .quad-note { left: calc(50% + 56px); width: 112px; font-size: .75rem; }
-  .currently-list { grid-template-columns: 1fr; }
   .badge-1 { top: -14px;   left: 0; }
   .badge-2 { bottom: 16px; right: 0; }
   .badge-3 { top: 14px;    right: 0; }
