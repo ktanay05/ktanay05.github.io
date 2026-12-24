@@ -149,27 +149,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- BibTeX toggle ---
-  const bibtexBtns = document.querySelectorAll('.bibtex-toggle-btn');
+  // --- Plain English and BibTeX toggles (one box open at a time) ---
+  const toggleBtns = document.querySelectorAll('.plain-toggle-btn, .bibtex-toggle-btn');
 
-  bibtexBtns.forEach(btn => {
+  toggleBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-target');
-      const bibBox   = document.getElementById(targetId);
-      const isOpen   = bibBox.classList.contains('open');
+      const box    = document.getElementById(btn.getAttribute('data-target'));
+      const isOpen = box.classList.contains('open');
 
-      // Close ALL open bibtex boxes first
-      document.querySelectorAll('.bibtex-box.open').forEach(box => {
-        box.classList.remove('open');
-      });
-      document.querySelectorAll('.bibtex-toggle-btn.active').forEach(b => {
+      document.querySelectorAll('.plain-box.open, .bibtex-box.open').forEach(b => b.classList.remove('open'));
+      toggleBtns.forEach(b => {
         b.classList.remove('active');
+        b.setAttribute('aria-expanded', 'false');
       });
 
       // If it was closed, open it now (toggle behaviour)
       if (!isOpen) {
-        bibBox.classList.add('open');
+        box.classList.add('open');
         btn.classList.add('active');
+        btn.setAttribute('aria-expanded', 'true');
       }
     });
   });
@@ -405,4 +403,165 @@ document.addEventListener('DOMContentLoaded', () => {
     const open = document.querySelector('.project-modal:not([hidden])');
     if (open) closeModal(open);
   });
+});
+
+/* ============================================
+   7. POKEABLE QUADROTOR (home page hero)
+   A planar quadrotor held at its hover point by a
+   cascaded controller: position error sets a tilt and
+   a thrust, and a faster inner loop tracks the tilt.
+   Visitors are the disturbance.
+   ============================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  const quad = document.getElementById('quad');
+  const note = document.getElementById('quad-note');
+  if (!quad || !note) return;
+
+  const blades  = quad.querySelectorAll('.quad-blade');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const G = 900;                       // gravity, px/s^2
+  const KP = 16, KD = 5.6;             // position loop
+  const WN = 15, ZETA = 0.45;          // attitude loop (slightly underdamped, so it wobbles)
+  const MAX_TILT = 0.65;               // rad
+  const MAX_SPEED = 650;               // px/s
+  const DT = 1 / 240;
+
+  const replies = [
+    'Disturbance rejected.',
+    'Was that a gust?',
+    'Still within the stability margin.',
+    'Bounded input, bounded output.',
+    'Reviewer 2 pokes harder.',
+    'It works in simulation. This is one.'
+  ];
+
+  const s = { x: 0, y: 0, vx: 0, vy: 0, a: 0, w: 0 };
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  let drag = null, frame = 0, last = 0, clock = 0, spare = 0, visible = true, pokes = 0;
+
+  function step(dt) {
+    // Outer loop: hold height first, then use what tilt allows for sideways motion
+    const lift   = clamp(G + KP * s.y + KD * s.vy, 0.3 * G, 2 * G);
+    const reach  = lift * Math.tan(MAX_TILT);
+    const ax     = clamp(-KP * s.x - KD * s.vx, -reach, reach);
+    const thrust = Math.hypot(ax, lift);
+    const tilt   = Math.atan2(ax, lift);
+    // Inner loop: track the tilt
+    s.w += (WN * WN * (tilt - s.a) - 2 * ZETA * WN * s.w) * dt;
+    s.a += s.w * dt;
+    // Dynamics (y points down)
+    s.vx += thrust * Math.sin(s.a) * dt;
+    s.vy += (G - thrust * Math.cos(s.a)) * dt;
+    s.x  += s.vx * dt;
+    s.y  += s.vy * dt;
+  }
+
+  function draw() {
+    const bob = reduced.matches || drag ? 0 : Math.sin(clock * 2.1) * 3;
+    quad.style.transform = `translate(${s.x.toFixed(2)}px, ${(s.y + bob).toFixed(2)}px) rotate(${s.a.toFixed(4)}rad)`;
+    const spin = reduced.matches ? 1 : 0.35 + 0.65 * Math.abs(Math.sin(clock * 34));
+    blades.forEach(b => b.setAttribute('rx', (16 * spin).toFixed(1)));
+  }
+
+  function tick(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    clock += dt;
+    if (drag) {
+      // Held in the hand: follow the pointer and lean into the motion
+      const lean = clamp(drag.vx / 900, -MAX_TILT, MAX_TILT);
+      s.a += (lean - s.a) * Math.min(1, dt * 12);
+      drag.vx *= Math.exp(-dt * 8);
+      drag.vy *= Math.exp(-dt * 8);
+    } else {
+      spare += dt;
+      while (spare >= DT) { step(DT); spare -= DT; }
+    }
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  // Only run while the hero is on screen
+  function update() {
+    const run = visible && !document.hidden && !reduced.matches;
+    if (run && !frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    } else if (!run && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+    if (reduced.matches) {
+      Object.keys(s).forEach(k => { s[k] = 0; });
+      draw();
+    }
+  }
+
+  function reply() {
+    note.textContent = replies[pokes % replies.length];
+    pokes += 1;
+  }
+
+  function poke(dir) {
+    s.vx += dir * 340;
+    s.vy -= 140;
+    s.w  += dir * 9;
+    reply();
+  }
+
+  quad.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || reduced.matches) return;
+    quad.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, px: e.clientX, py: e.clientY, x0: s.x, y0: s.y,
+             t: e.timeStamp, lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, moved: false };
+  });
+
+  quad.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    drag.moved = true;
+    quad.classList.add('is-held');
+    const dt = Math.max((e.timeStamp - drag.t) / 1000, 0.004);
+    drag.vx = 0.6 * drag.vx + 0.4 * (e.clientX - drag.lx) / dt;
+    drag.vy = 0.6 * drag.vy + 0.4 * (e.clientY - drag.ly) / dt;
+    drag.t = e.timeStamp; drag.lx = e.clientX; drag.ly = e.clientY;
+    s.x = drag.x0 + dx;
+    s.y = drag.y0 + dy;
+  });
+
+  function release(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    quad.classList.remove('is-held');
+    if (!d.moved) return;              // a plain click is handled below
+    s.vx = clamp(d.vx, -MAX_SPEED, MAX_SPEED);
+    s.vy = clamp(d.vy, -200, 200);      // keep hard throws on screen
+    quad.dataset.dragged = '1';        // swallow the click that follows a drag
+    setTimeout(() => { delete quad.dataset.dragged; }, 0);
+    reply();
+  }
+  quad.addEventListener('pointerup', release);
+  quad.addEventListener('pointercancel', release);
+
+  // Mouse, touch, and keyboard (Enter or Space) all arrive here
+  quad.addEventListener('click', e => {
+    if (quad.dataset.dragged) return;
+    if (reduced.matches) { reply(); return; }
+    const box = quad.getBoundingClientRect();
+    const fromPointer = e.detail > 0;
+    const dir = fromPointer ? (e.clientX < box.left + box.width / 2 ? 1 : -1)
+                            : (pokes % 2 ? -1 : 1);
+    poke(dir);
+  });
+
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }).observe(quad.closest('.hero'));
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', update);
+  update();
 });
